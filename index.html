@@ -1,0 +1,493 @@
+<!doctype html>
+<html lang="en">
+<head>
+<title>Covabulary</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=STIX+Two+Text:ital,wght@0,400;0,600;1,400;1,600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday, a classroom tool
+   IDEA a math notebook page marked up with five different highlighters, one per vocabulary word
+   PICTURE the equations themselves, set large on graph paper, wearing a frame, underline, highlight, ring and colour
+   COLOUR white paper, near-black ink, deep chalkboard blue band; five marker colours: blue, mustard, pink, green, orange
+   TYPE STIX Two Text for the math + Atkinson Hyperlegible for everything else
+   LAYOUT laptop: blue title band with mode switch, then key column left and big equation cards right; phone: title, modes, key chips, cards */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#12141a);--ink:light-dark(#16181d,#eceef3);--muted:light-dark(#555c6b,#a3a9b8);
+--line:light-dark(#d9dee7,#2d323d);--grid:light-dark(#edf1f7,#1b1f28);--panel:light-dark(#f4f6fa,#191c24);
+--band:light-dark(#1d34b0,#16246e);
+--E:light-dark(#2d4ae0,#8197ff);--X:light-dark(#d99a00,#f2bf3a);--T:light-dark(#ff6f9b,#ff6f9b);
+--C:light-dark(#0b8f6b,#3fd3a6);--O:light-dark(#e8500f,#ff8a5c);
+--Tbg:color-mix(in srgb,var(--T) 26%,transparent);--bad:light-dark(#c9182b,#ff6b7a);--good:light-dark(#0b8f6b,#3fd3a6)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Atkinson Hyperlegible",system-ui,sans-serif;overflow-x:clip}
+button,input,select{font:inherit;color:inherit}
+.band{padding-block:clamp(22px,3vw,40px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.top{background:var(--band);color:#fff;margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + clamp(22px,3vw,40px))}
+.hd{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:end;justify-content:space-between}
+h1{font:700 clamp(36px,5vw,52px)/1.05 "Atkinson Hyperlegible",sans-serif;letter-spacing:-.02em;margin:0}
+.hd p{margin:6px 0 0;color:#d8def9;max-width:42ch}
+.modes{display:flex;flex-wrap:wrap;gap:6px;background:rgba(255,255,255,.12);padding:5px;border-radius:12px}
+.modes button{border:0;background:none;color:#fff;padding:10px 14px;border-radius:8px;cursor:pointer;min-height:44px}
+.modes button[aria-pressed=true]{background:#fff;color:var(--band);font-weight:700}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.3fr);gap:32px;align-items:start}
+aside h2,main h2{font-size:20px;margin:0 0 4px}
+.hint{color:var(--muted);font-size:15px;margin:0 0 12px}
+#vocab{display:grid;gap:8px}
+.vk{display:grid;grid-template-columns:auto 1fr;gap:2px 12px;text-align:left;border:1px solid var(--line);background:var(--bg);border-radius:12px;padding:10px 12px;cursor:pointer;align-items:center}
+.vk b{font-size:17px}
+.vk .def{grid-column:2;font-size:14.5px;color:var(--muted);line-height:1.4}
+.vk .sw{grid-row:span 2;font:italic 26px/1 "STIX Two Text",serif;width:64px;height:48px;display:grid;place-items:center;border-radius:8px;background:var(--panel)}
+.vk[aria-pressed=false]{opacity:.55}
+.vk[aria-pressed=false] .sw span{all:unset}
+.vk[aria-pressed=true]{border-color:var(--ink)}
+.vk:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--E);outline-offset:2px}
+.m-name .vk,.m-find .vk{pointer-events:none}
+.m-name .vk .sw span,.m-find .vk .sw span{all:unset}
+#cards{display:grid;gap:18px}
+.card{border:1px solid var(--line);border-radius:14px;padding:14px clamp(14px,2.5vw,24px) 18px;background-color:var(--bg);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:22px 22px}
+.chead{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.badge{font-size:14px;font-weight:700;color:var(--muted)}
+.del{border:0;background:none;color:var(--muted);cursor:pointer;padding:8px 6px;font-size:14px;min-height:36px}
+.del:hover{color:var(--bad)}
+.math{font:400 clamp(30px,5.6vw,58px)/1.7 "STIX Two Text",serif;overflow-x:auto;padding:.15em .05em .2em;white-space:nowrap}
+.math.bad{opacity:.35}
+.info{min-height:1.6em;margin:4px 0 8px;font-size:15px;color:var(--muted);display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.ci{background:var(--bg);border:1px solid var(--line);border-left:5px solid;padding:2px 8px;border-radius:6px;color:var(--ink)}
+.ci.c-equation{border-left-color:var(--E)}.ci.c-expression{border-left-color:var(--X)}.ci.c-term{border-left-color:var(--T)}.ci.c-coefficient{border-left-color:var(--C)}.ci.c-operation{border-left-color:var(--O)}
+.in{font-size:13px}
+.bd{display:grid;gap:4px;margin-bottom:10px}
+.bdr{display:none;grid-template-columns:7.5em 1fr;gap:10px;align-items:baseline;font-size:15px}
+.show-expression .r-expression,.show-term .r-term,.show-coefficient .r-coefficient,.show-operation .r-operation{display:grid}
+.bdr>span:first-child{color:var(--muted)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font:19px/1.3 "STIX Two Text",serif;padding:1px 8px;border-radius:6px;background:var(--bg);border:1px solid var(--line);cursor:default;white-space:nowrap}
+.chip.c-expression{border-bottom:3px solid var(--X)}.chip.c-term{background:var(--Tbg)}.chip.c-coefficient{box-shadow:inset 0 0 0 2px var(--C);border-radius:99px}.chip.c-operation{color:var(--O);font-weight:600}
+.none{color:var(--muted);font-style:italic}
+.srcl{font-size:14px;color:var(--muted);display:block}
+.src,#newEq,#shareUrl{width:100%;border:1px solid var(--line);background:var(--bg);border-radius:8px;padding:9px 12px;font-size:17px;min-height:44px}
+#shareUrl{font-size:14px;color:var(--muted)}
+.m-name .bd,.m-find .bd,.m-name .info,.m-find .info{display:none}
+/* the five highlighters */
+.u{display:inline-block;border-radius:.25em;transition:background .2s,box-shadow .2s,border-color .2s,color .2s}
+.u-eq{padding:.06em .3em;border:.07em solid transparent;border-radius:.35em}
+.u-expr{padding:0 .06em .06em;border-bottom:.11em solid transparent;border-radius:0}
+.u-term{padding:0 .07em}
+.u-coef{padding:0 .1em;border-radius:1em}
+.u-op.pow{font-size:.58em;position:relative;top:-.85em;margin-left:.04em}
+.tk{display:inline-block}
+.tk.v{font-style:italic}
+.tk.bin{margin:0 .2em}
+.tk:empty{display:none}
+.show-equation .u-eq,.sw .s-eq{border-color:var(--E)}
+.show-expression .u-expr,.sw .s-expr{border-bottom-color:var(--X)}
+.show-term .u-term,.sw .s-term{background:var(--Tbg)}
+.show-coefficient .u-coef,.sw .s-coef{box-shadow:inset 0 0 0 .07em var(--C);color:var(--C)}
+.show-operation .u-op,.sw .s-op{color:var(--O);font-weight:600}
+.sw .s-eq{border:2px solid var(--E);border-radius:6px;padding:0 4px;font-size:18px}
+.sw .s-expr{border-bottom:3px solid var(--X);font-size:20px}
+.sw .s-term{border-radius:4px;padding:0 3px}
+.sw .s-coef{border-radius:99px;padding:0 7px;font-style:normal}
+.sw .s-op{font-style:normal;font-size:30px}
+.m-learn .tk{cursor:help}
+.u.hot{outline:.05em dashed var(--ink);outline-offset:.04em}
+/* quiz */
+#quiz{border:2px solid var(--ink);border-radius:14px;padding:16px 18px;margin-bottom:18px;background:var(--panel)}
+.q{font-size:20px;font-weight:700;margin:0 0 12px}
+.ans{display:flex;flex-wrap:wrap;gap:8px}
+.ans button,.qbtn{min-height:44px;padding:8px 16px;border-radius:10px;border:1px solid var(--line);background:var(--bg);cursor:pointer}
+.ans button:hover,.qbtn:hover{border-color:var(--ink)}
+.ans button.right{background:var(--good);color:var(--bg);border-color:var(--good)}
+.ans button.wrong{background:var(--bad);color:var(--bg);border-color:var(--bad)}
+.qbtn.pri{background:var(--ink);color:var(--bg);border-color:var(--ink);font-weight:700}
+.qfoot{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;margin-top:12px}
+.fb{flex:1 1 16em;margin:0;font-size:16px}
+.score{font-weight:700;white-space:nowrap}
+#word{border:2px solid var(--ink);border-radius:8px;padding:4px 8px;background:var(--bg);font-weight:700}
+.m-name .u.target{background:color-mix(in srgb,var(--ink) 12%,transparent);outline:.06em solid var(--ink);outline-offset:.03em;animation:pulse 1.4s ease-in-out 2}
+@keyframes pulse{50%{outline-offset:.14em}}
+.m-find .tk{cursor:pointer;border-radius:.12em}
+.m-find .tk:hover{background:color-mix(in srgb,var(--ink) 10%,transparent)}
+.m-find .tk.mark{background:var(--ink);color:var(--bg)}
+.m-find .tk.wrong{background:var(--bad);color:#fff}
+.m-find .u.miss{outline:.06em dashed var(--bad);outline-offset:.04em}
+.empty{border:2px dashed var(--line);border-radius:14px;padding:28px;text-align:center;color:var(--muted)}
+form,.share{margin-top:22px}
+label{font-weight:700;font-size:15px}
+.row{display:flex;gap:8px;margin-top:6px}
+.row button{min-height:44px;padding:0 18px;border-radius:8px;border:0;background:var(--ink);color:var(--bg);font-weight:700;cursor:pointer;white-space:nowrap}
+.ex{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:8px;font-size:14px;color:var(--muted)}
+.ex button{font:16px "STIX Two Text",serif;border:1px solid var(--line);background:var(--bg);border-radius:99px;padding:4px 12px;cursor:pointer;min-height:36px}
+.note{font-size:14px;color:var(--muted);margin:6px 0 0}
+@media(min-width:821px){aside{position:sticky;top:16px}}
+@media(max-width:820px){.grid{grid-template-columns:minmax(0,1fr);gap:20px}#vocab{grid-template-columns:repeat(auto-fit,minmax(15em,1fr))}}
+@media(max-width:600px){.vk .def{display:none}.vk{padding:8px 10px}.vk .sw{width:52px;height:40px;grid-row:auto}.bdr{grid-template-columns:minmax(0,1fr)}#vocab{grid-template-columns:1fr 1fr}.modes{width:100%}.modes button{flex:1;padding:8px 4px;font-size:14px;white-space:nowrap}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<header class="band top">
+  <div class="wrap hd">
+    <div>
+      <h1>Covabulary</h1>
+      <p>Five words for talking about algebra, marked right on the math.</p>
+    </div>
+    <div class="modes" id="modes">
+      <button type="button" data-mode="learn">Explore</button>
+      <button type="button" data-mode="name">Quiz: name it</button>
+      <button type="button" data-mode="find">Quiz: find them</button>
+    </div>
+  </div>
+</header>
+
+<div class="band">
+  <div class="wrap grid">
+    <aside>
+      <h2>Vocabulary</h2>
+      <p class="hint" id="keyhint">Tap a word to turn its highlight on or off.</p>
+      <div id="vocab"></div>
+    </aside>
+    <main>
+      <section id="quiz" hidden aria-live="polite"></section>
+      <div id="cards"></div>
+      <form id="add">
+        <label for="newEq">Add an equation or expression</label>
+        <div class="row"><input id="newEq" autocomplete="off" spellcheck="false" placeholder="e.g. 7m - 2 = 3m + 10"><button type="submit">Add</button></div>
+        <div class="ex">Try:
+          <button type="button">x/2 + 3 = 9</button>
+          <button type="button">-3p + 4q - 12</button>
+          <button type="button">5(2k + 1) = 3k^2</button>
+        </div>
+        <p class="note">Use * or × to multiply, / or ÷ to divide, ^ for powers, and parentheses. Letters are variables.</p>
+      </form>
+      <div class="share">
+        <label for="shareUrl">Share this exact setup</label>
+        <div class="row"><input id="shareUrl" readonly><button type="button" id="copy">Copy link</button></div>
+        <p class="note">The link keeps your equations, highlights and mode.</p>
+      </div>
+    </main>
+  </div>
+</div>
+
+<script>
+{
+const W=['equation','expression','term','coefficient','operation'];
+const K={eq:'equation',expr:'expression',term:'term',coef:'coefficient',op:'operation'};
+const DEF={
+  equation:['Equation','A math sentence saying two expressions are equal, joined by =.','<span class="s-eq">a=b</span>'],
+  expression:['Expression','Numbers, letters and operations grouped together, with no = sign. Each side of an equation is one.','<span class="s-expr">x+5</span>'],
+  term:['Term','A number, a variable, or numbers and variables multiplied together. Terms are separated by + and −.','<span class="s-term">3x</span>'],
+  coefficient:['Coefficient','The number multiplying a variable in a term. In 3x, the coefficient is 3.','<span class="s-coef">3</span>'],
+  operation:['Operation','An action on numbers: + add, − subtract, × multiply, ÷ divide, ^ raise to a power.','<span class="s-op">+</span>']};
+const PLURAL={expression:'Expressions',term:'Terms',coefficient:'Coefficients',operation:'Operations'};
+const OPN={'+':'addition','−':'subtraction','×':'multiplication','÷':'division','^':'exponent'};
+const DEFAULTS=['3x + 5 = 20','2(y - 4) = -6y + 1','4a^2 - 7a + 3 = 0','5n - 8'];
+const $=s=>document.querySelector(s);
+const S={eqs:[],show:new Set(W),mode:'learn',word:'term'};
+let P=[];
+const Q={score:0,tries:0,target:null,done:false,marks:new Set(),checked:false};
+
+try{
+  const q=new URLSearchParams(location.search);
+  S.eqs=q.getAll('eq').map(s=>s.trim()).filter(Boolean);
+  if(q.has('show'))S.show=new Set(q.get('show').split(',').filter(w=>W.includes(w)));
+  if(['learn','name','find'].includes(q.get('mode')))S.mode=q.get('mode');
+  const w=q.get('word');if(W.includes(w)&&w!=='equation')S.word=w;
+}catch(e){}
+if(!S.eqs.length)S.eqs=DEFAULTS.slice();
+
+function save(){
+  const q=new URLSearchParams();
+  S.eqs.forEach(e=>q.append('eq',e));
+  if(S.show.size<W.length)q.set('show',[...S.show].join(',')||'none');
+  if(S.mode!=='learn')q.set('mode',S.mode);
+  if(S.mode==='find')q.set('word',S.word);
+  const qs='?'+q.toString();
+  try{history.replaceState(null,'',qs)}catch(e){}
+  let base='';try{base=location.origin+location.pathname}catch(e){}
+  $('#shareUrl').value=base+qs;
+}
+
+function tokenize(s){
+  const out=[];let i=0;
+  while(i<s.length){
+    const c=s[i],m=s.slice(i).match(/^(\d+(\.\d+)?|\.\d+)/);
+    if(/\s/.test(c)){i++;continue}
+    if(m){out.push({t:'num',v:m[0]});i+=m[0].length;continue}
+    if(/[a-zA-Z]/.test(c))out.push({t:'var',v:c});
+    else if(c==='+')out.push({t:'op',v:'+'});
+    else if('-−–'.includes(c))out.push({t:'op',v:'−'});
+    else if('*×·'.includes(c))out.push({t:'op',v:'×'});
+    else if('/÷'.includes(c))out.push({t:'op',v:'÷'});
+    else if(c==='^')out.push({t:'op',v:'^'});
+    else if(c==='=')out.push({t:'eq',v:'='});
+    else if('(['.includes(c))out.push({t:'lp',v:'('});
+    else if(')]'.includes(c))out.push({t:'rp',v:')'});
+    else throw new Error(`I don’t know the symbol “${c}”.`);
+    i++;
+  }
+  return out;
+}
+
+function parse(src){
+  const T=tokenize(src);let p=0;
+  if(!T.length)throw new Error('Type an equation, like 3x + 5 = 20.');
+  const pk=()=>T[p];
+  const mk=(k,ch)=>({k,ch,lo:ch[0].lo,hi:ch[ch.length-1].hi});
+  const leaf=k=>{const n={k,i:p,lo:p,hi:p};T[p].k=k;p++;return n};
+  const isSign=t=>t&&t.t==='op'&&(t.v==='+'||t.v==='−');
+  const startsAtom=t=>t&&(t.t==='num'||t.t==='var'||t.t==='lp');
+  function atom(){
+    const t=pk();
+    if(!t)throw new Error('Something is missing at the end.');
+    if(t.t==='num'||t.t==='var')return[leaf('tok')];
+    if(t.t==='lp'){const a=leaf('tok'),e=expr();if(!pk()||pk().t!=='rp')throw new Error('A “(” never gets closed.');return[a,e,leaf('tok')]}
+    if(isSign(t)){const s=leaf('sign');return[s,...atom()]}
+    throw new Error(`I didn’t expect “${t.v}” there.`);
+  }
+  function factor(){
+    const ch=atom();
+    if(pk()&&pk().t==='op'&&pk().v==='^'){const c=leaf('caret');const n=mk('op',[c,...atom()]);n.pow=1;ch.push(n)}
+    return ch;
+  }
+  function term(){
+    const ch=[];
+    if(isSign(pk()))ch.push(leaf('sign'));
+    ch.push(...factor());
+    for(;;){
+      const t=pk();
+      if(t&&t.t==='op'&&(t.v==='×'||t.v==='÷')){const o=leaf('op');T[o.i].bin=1;ch.push(o,...factor())}
+      else if(startsAtom(t))ch.push(...factor());
+      else break;
+    }
+    const n=mk('term',ch),j=ch[0].k==='sign'?1:0,f=ch[j],nx=ch[j+1];
+    const hasVar=T.slice(n.lo,n.hi+1).some(t=>t.t==='var');
+    if(f&&f.k==='tok'&&T[f.i].t==='num'&&hasVar&&!(nx&&nx.pow)){
+      const c=mk('coef',ch.slice(0,j+1));c.of=txt(T,f.hi+1,n.hi).replace(/^× /,'');
+      ch.splice(0,j+1,c);
+    }
+    return n;
+  }
+  function expr(){
+    const ch=[term()];
+    while(isSign(pk())){const o=leaf('op');T[o.i].bin=1;ch.push(o,term())}
+    return mk('expr',ch);
+  }
+  let root=expr();
+  if(pk()&&pk().t==='eq'){const r=leaf('rel');T[r.i].bin=1;root=mk('eq',[root,r,expr()])}
+  if(p<T.length)throw new Error(pk().t==='eq'?'Only one “=” per equation, please.':pk().t==='rp'?'There’s an extra “)”.':`I didn’t expect “${pk().v}” there.`);
+  const units=[];
+  (function walk(n){if(K[n.k]){n.id=units.length;units.push(n)}if(n.ch)n.ch.forEach(walk)})(root);
+  return{T,root,units};
+}
+
+function txt(T,lo,hi){
+  let s='';
+  for(let i=lo;i<=hi;i++){const t=T[i],v=t.k==='caret'?'^':t.v;s+=t.bin?` ${v} `:v}
+  return s.trim();
+}
+
+function R(n,T){
+  if(n.ch)return`<span class="u u-${n.k}${n.pow?' pow':''}" data-u="${n.id}">${n.ch.map(c=>R(c,T)).join('')}</span>`;
+  const t=T[n.i],cls=t.t==='var'?'v':t.t==='num'?'n':'s';
+  const body=`<span class="tk ${cls}${t.bin?' bin':''}" data-t="${n.i}">${n.k==='caret'?'':t.v}</span>`;
+  return n.k==='op'?`<span class="u u-op" data-u="${n.id}">${body}</span>`:body;
+}
+
+function label(u,T){
+  const s=txt(T,u.lo,u.hi);
+  if(u.k==='eq')return['Equation','left side = right side'];
+  if(u.k==='expr')return['Expression',s];
+  if(u.k==='term')return['Term',s+(T.slice(u.lo,u.hi+1).some(t=>t.t==='var')?'':' (a constant)')];
+  if(u.k==='coef')return['Coefficient',`${s}, multiplying ${u.of}`];
+  const v=u.pow?'^':T[u.i].v;
+  return['Operation',`${u.pow?s:v}, ${OPN[v]}`];
+}
+
+const card=i=>document.querySelector(`.card[data-e="${i}"]`);
+
+function breakdown(r){
+  return W.slice(1).map(w=>{
+    const us=r.units.filter(u=>K[u.k]===w);
+    const chips=us.length?us.map(u=>`<span class="chip c-${w}" data-u="${u.id}">${txt(r.T,u.lo,u.hi)}</span>`).join(''):'<span class="none">none here</span>';
+    return`<div class="bdr r-${w}"><span>${PLURAL[w]}</span><span class="chips">${chips}</span></div>`;
+  }).join('');
+}
+
+function update(i){
+  const c=card(i);let r;
+  try{r=parse(S.eqs[i]);r.ok=1}catch(e){r={ok:0,err:e.message}}
+  P[i]=r;
+  const m=c.querySelector('.math'),info=c.querySelector('.info');
+  if(!r.ok){m.classList.add('bad');c.querySelector('.badge').textContent='Can’t read this yet';info.textContent=r.err;info.style.display='flex';c.querySelector('.bd').innerHTML='';return}
+  info.style.display='';
+  m.classList.remove('bad');
+  m.innerHTML=R(r.root,r.T);
+  c.querySelector('.badge').textContent=r.root.k==='eq'?'Equation':'Expression only (no = sign, so not an equation)';
+  info.textContent='Hover or tap any part to name it.';
+  c.querySelector('.bd').innerHTML=breakdown(r);
+}
+
+function renderAll(){
+  P=[];
+  $('#cards').innerHTML=S.eqs.length?S.eqs.map((_,i)=>`<article class="card" data-e="${i}">
+    <div class="chead"><span class="badge"></span><button class="del" type="button">Remove</button></div>
+    <div class="math"></div><div class="info"></div><div class="bd"></div>
+    <label class="srcl" for="src${i}">Edit this one</label><input class="src" id="src${i}" spellcheck="false" autocomplete="off">
+  </article>`).join(''):'<div class="empty">No equations yet. Add one below.</div>';
+  S.eqs.forEach((e,i)=>{card(i).querySelector('.src').value=e;update(i)});
+  decorate();
+}
+
+function applyClasses(){
+  const cl=['m-'+S.mode];
+  if(S.mode==='learn')S.show.forEach(w=>cl.push('show-'+w));
+  if(S.mode==='find'&&Q.checked)cl.push('show-'+S.word);
+  document.body.className=cl.join(' ');
+  document.querySelectorAll('#modes button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mode===S.mode));
+  document.querySelectorAll('.vk').forEach(b=>b.setAttribute('aria-pressed',S.show.has(b.dataset.w)));
+  $('#keyhint').textContent=S.mode==='learn'?'Tap a word to turn its highlight on or off.':'Highlights are hidden during the quiz. The definitions are still here.';
+}
+
+$('#vocab').innerHTML=W.map(w=>`<button type="button" class="vk" data-w="${w}"><span class="sw">${DEF[w][2]}</span><b>${DEF[w][0]}</b><span class="def">${DEF[w][1]}</span></button>`).join('');
+
+/* quiz */
+function newTarget(){
+  const by={};
+  P.forEach((r,e)=>r&&r.ok&&r.units.forEach(u=>(by[u.k]=by[u.k]||[]).push([e,u.id])));
+  const ks=Object.keys(by);
+  if(!ks.length){Q.target=null;return}
+  let t,n=0;
+  do{const g=by[ks[Math.random()*ks.length|0]];t=g[Math.random()*g.length|0]}
+  while(Q.target&&t[0]===Q.target[0]&&t[1]===Q.target[1]&&++n<20);
+  Q.target=t;Q.done=false;
+}
+function decorate(){
+  document.querySelectorAll('.target,.mark,.wrong,.miss').forEach(x=>x.classList.remove('target','mark','wrong','miss'));
+  if(S.mode==='name'&&Q.target){const c=card(Q.target[0]);const el=c&&c.querySelector(`[data-u="${Q.target[1]}"]`);if(el)el.classList.add('target')}
+  if(S.mode==='find')Q.marks.forEach(k=>{const[e,t]=k.split(':');const c=card(e);const el=c&&c.querySelector(`[data-t="${t}"]`);if(el)el.classList.add('mark')});
+}
+function renderQuiz(){
+  const z=$('#quiz');z.hidden=S.mode==='learn';
+  if(S.mode==='name'){
+    z.innerHTML=Q.target?`<p class="q">What is the outlined part called?</p>
+      <div class="ans">${W.map(w=>`<button type="button" data-a="${w}">${DEF[w][0]}</button>`).join('')}</div>
+      <div class="qfoot"><p class="fb" id="fb">Pick one word.</p><span class="score">${Q.score} / ${Q.tries} right</span><button type="button" class="qbtn pri" id="next">Next part</button></div>`
+      :'<p class="q">Add an equation to start the quiz.</p>';
+    const el=document.querySelector('.target');if(el)el.scrollIntoView({block:'nearest',behavior:'smooth'});
+  }else if(S.mode==='find'){
+    z.innerHTML=`<p class="q">Click every <select id="word" aria-label="Vocabulary word">${W.slice(1).map(w=>`<option value="${w}"${w===S.word?' selected':''}>${DEF[w][0].toLowerCase()}</option>`).join('')}</select> you can find, then check.</p>
+      <div class="qfoot"><p class="fb" id="fb">Click a part to mark it. Click again to unmark.</p><button type="button" class="qbtn pri" id="check">Check</button><button type="button" class="qbtn" id="clear">Start over</button></div>`;
+  }else z.innerHTML='';
+}
+function answer(w,btn){
+  if(Q.done||!Q.target)return;
+  const[e,id]=Q.target,r=P[e],u=r.units[id];
+  const ok=new Set(r.units.filter(x=>x.lo===u.lo&&x.hi===u.hi).map(x=>K[x.k]));
+  const s=txt(r.T,u.lo,u.hi),fb=$('#fb');
+  Q.tries++;Q.done=true;
+  document.querySelectorAll('.ans button').forEach(b=>{if(ok.has(b.dataset.a))b.classList.add('right')});
+  if(ok.has(w)){Q.score++;fb.textContent=`Yes! “${s}” is ${art(w)} ${w}.`+(ok.size>1?` It is also ${[...ok].filter(x=>x!==w).map(x=>art(x)+' '+x).join(' and ')}.`:'')}
+  else{btn.classList.add('wrong');fb.textContent=`Not quite. “${s}” is ${[...ok].map(x=>art(x)+' '+x).join(' and ')}. ${DEF[[...ok][0]][1]}`}
+  document.querySelector('.score').textContent=`${Q.score} / ${Q.tries} right`;
+}
+const art=w=>/^[aeiou]/.test(w)?'an':'a';
+function check(){
+  let found=0,total=0,wrong=0;
+  P.forEach((r,e)=>{
+    if(!r||!r.ok)return;const c=card(e);
+    const ms=[...Q.marks].filter(k=>+k.split(':')[0]===e).map(k=>+k.split(':')[1]);
+    const us=r.units.filter(u=>K[u.k]===S.word);
+    us.forEach(u=>{total++;if(ms.some(t=>t>=u.lo&&t<=u.hi))found++;else c.querySelector(`[data-u="${u.id}"]`).classList.add('miss')});
+    ms.forEach(t=>{if(!us.some(u=>t>=u.lo&&t<=u.hi)){wrong++;c.querySelector(`[data-t="${t}"]`).classList.add('wrong')}});
+  });
+  Q.checked=true;applyClasses();
+  const pl=PLURAL[S.word].toLowerCase();
+  $('#fb').textContent=`You found ${found} of ${total} ${pl}.`+(wrong?` ${wrong} mark${wrong>1?'s were':' was'} not part of any ${S.word} (shown in red).`:'')+(found<total?' Dashed outlines show the ones you missed.':found?' Every one!':'')+' The answers are highlighted now.';
+}
+function resetFind(){Q.marks.clear();Q.checked=false;applyClasses();decorate()}
+
+function setMode(m){
+  S.mode=m;Q.checked=false;Q.marks.clear();
+  if(m==='name')newTarget();
+  applyClasses();decorate();renderQuiz();save();
+}
+
+/* events */
+$('#modes').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setMode(b.dataset.mode)});
+$('#vocab').addEventListener('click',e=>{
+  const b=e.target.closest('.vk');if(!b||S.mode!=='learn')return;
+  const w=b.dataset.w;S.show.has(w)?S.show.delete(w):S.show.add(w);
+  applyClasses();save();
+});
+$('#quiz').addEventListener('click',e=>{
+  const a=e.target.closest('[data-a]');if(a)return answer(a.dataset.a,a);
+  if(e.target.id==='next'){newTarget();decorate();renderQuiz()}
+  if(e.target.id==='check')check();
+  if(e.target.id==='clear'){resetFind();$('#fb').textContent='Cleared. Click a part to mark it.'}
+});
+$('#quiz').addEventListener('change',e=>{if(e.target.id==='word'){S.word=e.target.value;resetFind();save()}});
+
+function showChain(tk){
+  const c=tk.closest('.card'),r=P[+c.dataset.e];if(!r||!r.ok)return;
+  const out=[];let a=tk.closest('.u');
+  while(a&&c.contains(a)){const u=r.units[+a.dataset.u];if(S.show.has(K[u.k]))out.push(u);a=a.parentElement.closest('.u')}
+  const info=c.querySelector('.info');
+  info.innerHTML=out.length?out.map(u=>{const[l,s]=label(u,r.T);return`<span class="ci c-${K[u.k]}"><b>${l}</b> ${s}</span>`}).join('<span class="in">inside</span>'):'Turn on a vocabulary word to see this part named.';
+}
+const cards=$('#cards');
+cards.addEventListener('mouseover',e=>{
+  const tk=e.target.closest('.tk');if(tk&&S.mode==='learn')showChain(tk);
+  const ch=e.target.closest('.chip');
+  if(ch){const c=ch.closest('.card');const el=c.querySelector(`.math [data-u="${ch.dataset.u}"]`);if(el)el.classList.add('hot')}
+});
+cards.addEventListener('mouseout',e=>{const ch=e.target.closest('.chip');if(ch)ch.closest('.card').querySelectorAll('.hot').forEach(x=>x.classList.remove('hot'))});
+cards.addEventListener('click',e=>{
+  const del=e.target.closest('.del');
+  if(del){S.eqs.splice(+del.closest('.card').dataset.e,1);Q.marks.clear();Q.target=null;renderAll();if(S.mode==='name')newTarget();decorate();renderQuiz();save();return}
+  const tk=e.target.closest('.tk');if(!tk)return;
+  if(S.mode==='learn')showChain(tk);
+  if(S.mode==='find'){
+    const k=tk.closest('.card').dataset.e+':'+tk.dataset.t;
+    Q.marks.has(k)?Q.marks.delete(k):Q.marks.add(k);
+    if(Q.checked){Q.checked=false;applyClasses()}
+    decorate();
+  }
+});
+let tmr;
+cards.addEventListener('input',e=>{
+  if(!e.target.classList.contains('src'))return;
+  const i=+e.target.closest('.card').dataset.e;
+  S.eqs[i]=e.target.value;update(i);
+  [...Q.marks].forEach(k=>{if(+k.split(':')[0]===i)Q.marks.delete(k)});
+  if(S.mode==='name'&&(!Q.target||Q.target[0]===i)){newTarget();renderQuiz()}
+  if(S.mode==='find'&&Q.checked){Q.checked=false;applyClasses()}
+  decorate();clearTimeout(tmr);tmr=setTimeout(save,250);
+});
+function addEq(v){
+  v=v.trim();if(!v)return;S.eqs.push(v);renderAll();
+  if(S.mode==='name'&&!Q.target){newTarget();renderQuiz();decorate()}
+  save();
+  const c=card(S.eqs.length-1);if(c)c.scrollIntoView({block:'nearest',behavior:'smooth'});
+}
+$('#add').addEventListener('submit',e=>{e.preventDefault();addEq($('#newEq').value);$('#newEq').value=''});
+document.querySelector('.ex').addEventListener('click',e=>{const b=e.target.closest('button');if(b)addEq(b.textContent)});
+$('#copy').addEventListener('click',e=>{
+  const b=e.currentTarget,u=$('#shareUrl').value;
+  const done=t=>{b.textContent=t;setTimeout(()=>b.textContent='Copy link',1600)};
+  try{navigator.clipboard.writeText(u).then(()=>done('Copied'),()=>{$('#shareUrl').select();done('Select + copy')})}catch(err){$('#shareUrl').select();done('Select + copy')}
+});
+
+renderAll();
+if(S.mode==='name')newTarget();
+applyClasses();decorate();renderQuiz();save();
+}
+</script>
+</body>
+</html>
