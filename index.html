@@ -4,18 +4,18 @@
 <title>Covabulary</title>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Algebra vocabulary marked right on the math: equation, expression, term, coefficient and operation. Edit equations, toggle highlights and quiz yourself.">
+<meta name="description" content="Algebra vocabulary marked right on the math: equation, expression, term, coefficient, variable and operation. Edit equations, toggle highlights and quiz yourself.">
 <meta name="theme-color" content="#1d34b0">
 <link rel="canonical" href="https://hcientist.github.io/Covabulary/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Covabulary">
 <meta property="og:title" content="Covabulary">
-<meta property="og:description" content="Algebra vocabulary marked right on the math: equation, expression, term, coefficient and operation. Edit equations, toggle highlights and quiz yourself.">
+<meta property="og:description" content="Algebra vocabulary marked right on the math: equation, expression, term, coefficient, variable and operation. Edit equations, toggle highlights and quiz yourself.">
 <meta property="og:url" content="https://hcientist.github.io/Covabulary/">
 <meta property="og:image" content="https://hcientist.github.io/Covabulary/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="The equation 3x + 5 = 20 with its equation, expressions, terms, coefficient and operation highlighted in different colors">
+<meta property="og:image:alt" content="The equation 3x + 5 = 20 with its equation, expressions, terms, coefficient, variable and operation highlighted in different colors">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Covabulary">
 <meta name="twitter:description" content="Algebra vocabulary marked right on the math. Edit equations, toggle highlights and quiz yourself.">
@@ -36,7 +36,7 @@
 --line:light-dark(#d9dee7,#2d323d);--grid:light-dark(#edf1f7,#1b1f28);--panel:light-dark(#f4f6fa,#191c24);
 --band:light-dark(#1d34b0,#16246e);
 --E:light-dark(#2d4ae0,#8197ff);--X:light-dark(#d99a00,#f2bf3a);--T:light-dark(#ff6f9b,#ff6f9b);
---C:light-dark(#0b8f6b,#3fd3a6);--O:light-dark(#e8500f,#ff8a5c);
+--C:light-dark(#0b8f6b,#3fd3a6);--V:light-dark(#7b2fd0,#c59bff);--O:light-dark(#e8500f,#ff8a5c);
 --Tbg:color-mix(in srgb,var(--T) 26%,transparent);--bad:light-dark(#c9182b,#ff6b7a);--good:light-dark(#0b8f6b,#3fd3a6)}
 :root[data-theme=light]{color-scheme:light}
 :root[data-theme=dark]{color-scheme:dark}
@@ -76,15 +76,15 @@ aside h2,main h2{font-size:20px;margin:0 0 4px}
 .math.bad{opacity:.35}
 .info{min-height:1.6em;margin:4px 0 8px;font-size:15px;color:var(--muted);display:flex;flex-wrap:wrap;gap:6px;align-items:center}
 .ci{background:var(--bg);border:1px solid var(--line);border-left:5px solid;padding:2px 8px;border-radius:6px;color:var(--ink)}
-.ci.c-equation{border-left-color:var(--E)}.ci.c-expression{border-left-color:var(--X)}.ci.c-term{border-left-color:var(--T)}.ci.c-coefficient{border-left-color:var(--C)}.ci.c-operation{border-left-color:var(--O)}
+.ci.c-equation{border-left-color:var(--E)}.ci.c-expression{border-left-color:var(--X)}.ci.c-term{border-left-color:var(--T)}.ci.c-coefficient{border-left-color:var(--C)}.ci.c-operation{border-left-color:var(--O)}.ci.c-variable{border-left-color:var(--V)}
 .in{font-size:13px}
 .bd{display:grid;gap:4px;margin-bottom:10px}
 .bdr{display:none;grid-template-columns:7.5em 1fr;gap:10px;align-items:baseline;font-size:15px}
-.show-expression .r-expression,.show-term .r-term,.show-coefficient .r-coefficient,.show-operation .r-operation{display:grid}
+.show-expression .r-expression,.show-term .r-term,.show-coefficient .r-coefficient,.show-variable .r-variable,.show-operation .r-operation{display:grid}
 .bdr>span:first-child{color:var(--muted)}
 .chips{display:flex;flex-wrap:wrap;gap:6px}
 .chip{font:19px/1.3 "STIX Two Text",serif;padding:1px 8px;border-radius:6px;background:var(--bg);border:1px solid var(--line);cursor:default;white-space:nowrap}
-.chip.c-expression{border-bottom:3px solid var(--X)}.chip.c-term{background:var(--Tbg)}.chip.c-coefficient{box-shadow:inset 0 0 0 2px var(--C);border-radius:99px}.chip.c-operation{color:var(--O);font-weight:600}
+.chip.c-expression{border-bottom:3px solid var(--X)}.chip.c-term{background:var(--Tbg)}.chip.c-coefficient{box-shadow:inset 0 0 0 2px var(--C);border-radius:99px}.chip.c-operation{color:var(--O);font-weight:600}.chip.c-variable{color:var(--V);border:1px dashed var(--V);font-style:italic}
 .none{color:var(--muted);font-style:italic}
 .srcl{font-size:14px;color:var(--muted);display:block}
 .src,#newEq,#shareUrl{width:100%;border:1px solid var(--line);background:var(--bg);border-radius:8px;padding:9px 12px;font-size:17px;min-height:44px}
@@ -96,6 +96,7 @@ aside h2,main h2{font-size:20px;margin:0 0 4px}
 .u-expr{padding:0 .06em .06em;border-bottom:.11em solid transparent;border-radius:0}
 .u-term{padding:0 .07em}
 .u-coef{padding:0 .1em;border-radius:1em}
+.u-var{padding:0 .05em;border:.045em dashed transparent;border-radius:.15em}
 .u-op.pow{font-size:.58em;position:relative;top:-.85em;margin-left:.04em}
 .tk{display:inline-block}
 .tk.v{font-style:italic}
@@ -106,6 +107,8 @@ aside h2,main h2{font-size:20px;margin:0 0 4px}
 .show-term .u-term,.sw .s-term{background:var(--Tbg)}
 .show-coefficient .u-coef,.sw .s-coef{box-shadow:inset 0 0 0 .07em var(--C);color:var(--C)}
 .show-operation .u-op,.sw .s-op{color:var(--O);font-weight:600}
+.show-variable .u-var,.sw .s-var{border-color:var(--V);color:var(--V)}
+.sw .s-var{border:2px dashed var(--V);border-radius:5px;padding:0 6px}
 .sw .s-eq{border:2px solid var(--E);border-radius:6px;padding:0 4px;font-size:18px}
 .sw .s-expr{border-bottom:3px solid var(--X);font-size:20px}
 .sw .s-term{border-radius:4px;padding:0 3px}
@@ -153,7 +156,7 @@ label{font-weight:700;font-size:15px}
   <div class="wrap hd">
     <div>
       <h1>Covabulary</h1>
-      <p>Five words for talking about algebra, marked right on the math.</p>
+      <p>Six words for talking about algebra, marked right on the math.</p>
     </div>
     <div class="modes" id="modes">
       <button type="button" data-mode="learn">Explore</button>
@@ -194,15 +197,16 @@ label{font-weight:700;font-size:15px}
 
 <script>
 {
-const W=['equation','expression','term','coefficient','operation'];
-const K={eq:'equation',expr:'expression',term:'term',coef:'coefficient',op:'operation'};
+const W=['equation','expression','term','coefficient','variable','operation'];
+const K={eq:'equation',expr:'expression',term:'term',coef:'coefficient',var:'variable',op:'operation'};
 const DEF={
   equation:['Equation','A math sentence saying two expressions are equal, joined by =.','<span class="s-eq">a=b</span>'],
   expression:['Expression','Numbers, letters and operations grouped together, with no = sign. Each side of an equation is one.','<span class="s-expr">x+5</span>'],
   term:['Term','A number, a variable, or numbers and variables multiplied together. Terms are separated by + and −.','<span class="s-term">3x</span>'],
   coefficient:['Coefficient','The number multiplying a variable in a term. In 3x, the coefficient is 3.','<span class="s-coef">3</span>'],
+  variable:['Variable','A letter that stands for a number we don’t know yet, or one that can change. In 3x, the variable is x.','<span class="s-var">x</span>'],
   operation:['Operation','An action on numbers: + add, − subtract, × multiply, ÷ divide, ^ raise to a power.','<span class="s-op">+</span>']};
-const PLURAL={expression:'Expressions',term:'Terms',coefficient:'Coefficients',operation:'Operations'};
+const PLURAL={expression:'Expressions',term:'Terms',coefficient:'Coefficients',variable:'Variables',operation:'Operations'};
 const OPN={'+':'addition','−':'subtraction','×':'multiplication','÷':'division','^':'exponent'};
 const DEFAULTS=['3x + 5 = 20','2(y - 4) = -6y + 1','4a^2 - 7a + 3 = 0','5n - 8'];
 const $=s=>document.querySelector(s);
@@ -263,7 +267,8 @@ function parse(src){
   function atom(){
     const t=pk();
     if(!t)throw new Error('Something is missing at the end.');
-    if(t.t==='num'||t.t==='var')return[leaf('tok')];
+    if(t.t==='num')return[leaf('tok')];
+    if(t.t==='var')return[leaf('var')];
     if(t.t==='lp'){const a=leaf('tok'),e=expr();if(!pk()||pk().t!=='rp')throw new Error('A “(” never gets closed.');return[a,e,leaf('tok')]}
     if(isSign(t)){const s=leaf('sign');return[s,...atom()]}
     throw new Error(`I didn’t expect “${t.v}” there.`);
@@ -314,7 +319,7 @@ function R(n,T){
   if(n.ch)return`<span class="u u-${n.k}${n.pow?' pow':''}" data-u="${n.id}">${n.ch.map(c=>R(c,T)).join('')}</span>`;
   const t=T[n.i],cls=t.t==='var'?'v':t.t==='num'?'n':'s';
   const body=`<span class="tk ${cls}${t.bin?' bin':''}" data-t="${n.i}">${n.k==='caret'?'':t.v}</span>`;
-  return n.k==='op'?`<span class="u u-op" data-u="${n.id}">${body}</span>`:body;
+  return n.k==='op'||n.k==='var'?`<span class="u u-${n.k}" data-u="${n.id}">${body}</span>`:body;
 }
 
 function label(u,T){
@@ -323,6 +328,7 @@ function label(u,T){
   if(u.k==='expr')return['Expression',s];
   if(u.k==='term')return['Term',s+(T.slice(u.lo,u.hi+1).some(t=>t.t==='var')?'':' (a constant)')];
   if(u.k==='coef')return['Coefficient',`${s}, multiplying ${u.of}`];
+  if(u.k==='var')return['Variable',`${s}, a letter standing for a number`];
   const v=u.pow?'^':T[u.i].v;
   return['Operation',`${u.pow?s:v}, ${OPN[v]}`];
 }
