@@ -4,18 +4,18 @@
 <title>Covabulary</title>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Algebra vocabulary marked right on the math: equation, expression, term, coefficient, variable and operation. Edit equations, toggle highlights and quiz yourself.">
+<meta name="description" content="Algebra vocabulary marked right on the math: equation, expression, term, coefficient, variable, constant and operation. Edit equations, toggle highlights and quiz yourself.">
 <meta name="theme-color" content="#1d34b0">
 <link rel="canonical" href="https://hcientist.github.io/Covabulary/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Covabulary">
 <meta property="og:title" content="Covabulary">
-<meta property="og:description" content="Algebra vocabulary marked right on the math: equation, expression, term, coefficient, variable and operation. Edit equations, toggle highlights and quiz yourself.">
+<meta property="og:description" content="Algebra vocabulary marked right on the math: equation, expression, term, coefficient, variable, constant and operation. Edit equations, toggle highlights and quiz yourself.">
 <meta property="og:url" content="https://hcientist.github.io/Covabulary/">
 <meta property="og:image" content="https://hcientist.github.io/Covabulary/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="The equation 3x + 5 = 20 with its equation, expressions, terms, coefficient, variable and operation highlighted in different colors">
+<meta property="og:image:alt" content="The equation 3x + 5 = 20 with its equation, expressions, terms, coefficient, variable, constant and operation highlighted in different colors">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Covabulary">
 <meta name="twitter:description" content="Algebra vocabulary marked right on the math. Edit equations, toggle highlights and quiz yourself.">
@@ -36,7 +36,7 @@
 --line:light-dark(#d9dee7,#2d323d);--grid:light-dark(#edf1f7,#1b1f28);--panel:light-dark(#f4f6fa,#191c24);
 --band:light-dark(#1d34b0,#16246e);
 --E:light-dark(#2d4ae0,#8197ff);--X:light-dark(#d99a00,#f2bf3a);--T:light-dark(#ff6f9b,#ff6f9b);
---C:light-dark(#0b8f6b,#3fd3a6);--V:light-dark(#7b2fd0,#c59bff);--O:light-dark(#e8500f,#ff8a5c);
+--C:light-dark(#0b8f6b,#3fd3a6);--V:light-dark(#7b2fd0,#c59bff);--N:light-dark(#007fa3,#4fd0f0);--O:light-dark(#e8500f,#ff8a5c);
 --Tbg:color-mix(in srgb,var(--T) 26%,transparent);--bad:light-dark(#c9182b,#ff6b7a);--good:light-dark(#0b8f6b,#3fd3a6)}
 :root[data-theme=light]{color-scheme:light}
 :root[data-theme=dark]{color-scheme:dark}
@@ -76,15 +76,15 @@ aside h2,main h2{font-size:20px;margin:0 0 4px}
 .math.bad{opacity:.35}
 .info{min-height:1.6em;margin:4px 0 8px;font-size:15px;color:var(--muted);display:flex;flex-wrap:wrap;gap:6px;align-items:center}
 .ci{background:var(--bg);border:1px solid var(--line);border-left:5px solid;padding:2px 8px;border-radius:6px;color:var(--ink)}
-.ci.c-equation{border-left-color:var(--E)}.ci.c-expression{border-left-color:var(--X)}.ci.c-term{border-left-color:var(--T)}.ci.c-coefficient{border-left-color:var(--C)}.ci.c-operation{border-left-color:var(--O)}.ci.c-variable{border-left-color:var(--V)}
+.ci.c-equation{border-left-color:var(--E)}.ci.c-expression{border-left-color:var(--X)}.ci.c-term{border-left-color:var(--T)}.ci.c-coefficient{border-left-color:var(--C)}.ci.c-operation{border-left-color:var(--O)}.ci.c-variable{border-left-color:var(--V)}.ci.c-constant{border-left-color:var(--N)}
 .in{font-size:13px}
 .bd{display:grid;gap:4px;margin-bottom:10px}
 .bdr{display:none;grid-template-columns:7.5em 1fr;gap:10px;align-items:baseline;font-size:15px}
-.show-expression .r-expression,.show-term .r-term,.show-coefficient .r-coefficient,.show-variable .r-variable,.show-operation .r-operation{display:grid}
+.show-expression .r-expression,.show-term .r-term,.show-coefficient .r-coefficient,.show-variable .r-variable,.show-constant .r-constant,.show-operation .r-operation{display:grid}
 .bdr>span:first-child{color:var(--muted)}
 .chips{display:flex;flex-wrap:wrap;gap:6px}
 .chip{font:19px/1.3 "STIX Two Text",serif;padding:1px 8px;border-radius:6px;background:var(--bg);border:1px solid var(--line);cursor:default;white-space:nowrap}
-.chip.c-expression{border-bottom:3px solid var(--X)}.chip.c-term{background:var(--Tbg)}.chip.c-coefficient{box-shadow:inset 0 0 0 2px var(--C);border-radius:99px}.chip.c-operation{color:var(--O);font-weight:600}.chip.c-variable{color:var(--V);border:1px dashed var(--V);font-style:italic}
+.chip.c-expression{border-bottom:3px solid var(--X)}.chip.c-term{background:var(--Tbg)}.chip.c-coefficient{box-shadow:inset 0 0 0 2px var(--C);border-radius:99px}.chip.c-operation{color:var(--O);font-weight:600}.chip.c-constant{color:var(--N);border-top:3px solid var(--N)}.chip.c-variable{color:var(--V);border:1px dashed var(--V);font-style:italic}
 .none{color:var(--muted);font-style:italic}
 .srcl{font-size:14px;color:var(--muted);display:block}
 .src,#newEq,#shareUrl{width:100%;border:1px solid var(--line);background:var(--bg);border-radius:8px;padding:9px 12px;font-size:17px;min-height:44px}
@@ -96,6 +96,7 @@ aside h2,main h2{font-size:20px;margin:0 0 4px}
 .u-expr{padding:0 .06em .06em;border-bottom:.11em solid transparent;border-radius:0}
 .u-term{padding:0 .07em}
 .u-coef{padding:0 .1em;border-radius:1em}
+.u-const{padding:.04em .04em 0;border-top:.08em solid transparent;border-radius:0}
 .u-var{padding:0 .05em;border:.045em dashed transparent;border-radius:.15em}
 .u-op.pow{font-size:.58em;position:relative;top:-.85em;margin-left:.04em}
 .tk{display:inline-block}
@@ -108,6 +109,8 @@ aside h2,main h2{font-size:20px;margin:0 0 4px}
 .show-coefficient .u-coef,.sw .s-coef{box-shadow:inset 0 0 0 .07em var(--C);color:var(--C)}
 .show-operation .u-op,.sw .s-op{color:var(--O);font-weight:600}
 .show-variable .u-var,.sw .s-var{border-color:var(--V);color:var(--V)}
+.show-constant .u-const,.sw .s-const{border-top-color:var(--N);color:var(--N)}
+.sw .s-const{border-top:3px solid var(--N);padding:2px 6px 0;font-style:normal}
 .sw .s-var{border:2px dashed var(--V);border-radius:5px;padding:0 6px}
 .sw .s-eq{border:2px solid var(--E);border-radius:6px;padding:0 4px;font-size:18px}
 .sw .s-expr{border-bottom:3px solid var(--X);font-size:20px}
@@ -156,7 +159,7 @@ label{font-weight:700;font-size:15px}
   <div class="wrap hd">
     <div>
       <h1>Covabulary</h1>
-      <p>Six words for talking about algebra, marked right on the math.</p>
+      <p>Seven words for talking about algebra, marked right on the math.</p>
     </div>
     <div class="modes" id="modes">
       <button type="button" data-mode="learn">Explore</button>
@@ -197,16 +200,17 @@ label{font-weight:700;font-size:15px}
 
 <script>
 {
-const W=['equation','expression','term','coefficient','variable','operation'];
-const K={eq:'equation',expr:'expression',term:'term',coef:'coefficient',var:'variable',op:'operation'};
+const W=['equation','expression','term','coefficient','variable','constant','operation'];
+const K={eq:'equation',expr:'expression',term:'term',coef:'coefficient',var:'variable',const:'constant',op:'operation'};
 const DEF={
   equation:['Equation','A math sentence saying two expressions are equal, joined by =.','<span class="s-eq">a=b</span>'],
   expression:['Expression','Numbers, letters and operations grouped together, with no = sign. Each side of an equation is one.','<span class="s-expr">x+5</span>'],
   term:['Term','A number, a variable, or numbers and variables multiplied together. Terms are separated by + and −.','<span class="s-term">3x</span>'],
   coefficient:['Coefficient','The number multiplying a variable in a term. In 3x, the coefficient is 3.','<span class="s-coef">3</span>'],
   variable:['Variable','A letter that stands for a number we don’t know yet, or one that can change. In 3x, the variable is x.','<span class="s-var">x</span>'],
+  constant:['Constant','A term that is just a number, with no variable, so its value never changes. In 3x + 5, the constant is 5.','<span class="s-const">5</span>'],
   operation:['Operation','An action on numbers: + add, − subtract, × multiply, ÷ divide, ^ raise to a power.','<span class="s-op">+</span>']};
-const PLURAL={expression:'Expressions',term:'Terms',coefficient:'Coefficients',variable:'Variables',operation:'Operations'};
+const PLURAL={expression:'Expressions',term:'Terms',coefficient:'Coefficients',variable:'Variables',constant:'Constants',operation:'Operations'};
 const OPN={'+':'addition','−':'subtraction','×':'multiplication','÷':'division','^':'exponent'};
 const DEFAULTS=['3x + 5 = 20','2(y - 4) = -6y + 1','4a^2 - 7a + 3 = 0','5n - 8'];
 const $=s=>document.querySelector(s);
@@ -294,6 +298,7 @@ function parse(src){
       const c=mk('coef',ch.slice(0,j+1));c.of=txt(T,f.hi+1,n.hi).replace(/^× /,'');
       ch.splice(0,j+1,c);
     }
+    if(!hasVar)ch.splice(0,ch.length,mk('const',ch.slice()));
     return n;
   }
   function expr(){
@@ -328,6 +333,7 @@ function label(u,T){
   if(u.k==='expr')return['Expression',s];
   if(u.k==='term')return['Term',s+(T.slice(u.lo,u.hi+1).some(t=>t.t==='var')?'':' (a constant)')];
   if(u.k==='coef')return['Coefficient',`${s}, multiplying ${u.of}`];
+  if(u.k==='const')return['Constant',`${s}, a number on its own that never changes`];
   if(u.k==='var')return['Variable',`${s}, a letter standing for a number`];
   const v=u.pow?'^':T[u.i].v;
   return['Operation',`${u.pow?s:v}, ${OPN[v]}`];

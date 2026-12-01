@@ -1,6 +1,6 @@
 # Covabulary
 
-An interactive page that marks up algebra vocabulary (equation, expression, term, coefficient, variable, operation) right on the math.
+An interactive page that marks up algebra vocabulary (equation, expression, term, coefficient, variable, constant, operation) right on the math.
 
 - Edit or add equations, toggle which words are highlighted
 - Two quiz modes: name the outlined part, or find every part of one kind
